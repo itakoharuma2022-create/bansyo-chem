@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>化学基礎 板書圧縮版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --desk:#2e3a45; --paper:#fdfcf7; --line:#b9d2e8; --margin:#f0a8a8;
+    --ink:#26324a; --blue:#1d5fb8; --red:#d63a2f; --green:#1c8a5a; --orange:#e07b1f;
+    --hi:#fff3a6;
+  }
+  body{margin:0;background:var(--desk);color:var(--ink);
+    font-family:"Zen Maru Gothic",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  .wrap{max-width:880px;margin:0 auto;padding:14px 12px 40px}
+
+  /* ---- header strip ---- */
+  .top{background:var(--paper);border-radius:14px;padding:16px 18px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .top h1{font-family:"Yomogi",cursive;font-size:clamp(24px,5.5vw,34px);margin:0 0 4px;line-height:1.25}
+  .top h1 .r{color:var(--red)}
+  .top p{margin:0;font-size:14px;line-height:1.7}
+  .rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .rules span{font-size:12.5px;font-weight:700;background:#eaf2fb;color:var(--blue);
+    border:1.5px solid #c4dbf5;border-radius:999px;padding:4px 11px}
+  .rules span b{color:var(--red)}
+  .meter{margin-top:12px;font-size:13px;font-weight:700}
+  .meter .bar{height:12px;border-radius:6px;background:#e3e8ef;overflow:hidden;margin-top:5px;display:flex}
+  .meter .bar i{display:block;height:100%}
+  .meter .was{background:#c9d3de;width:100%}
+  .meter .now{background:var(--green);width:33%}
+  .meter small{font-weight:500;color:#5a6a7d}
+
+  /* ---- sticky nav ---- */
+  nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;
+    padding:10px 2px;background:var(--desk);scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:0 0 auto;min-height:36px;display:flex;align-items:center;padding:6px 14px;
+    background:#3d4c5c;color:#e8f0f8;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:999px}
+  nav a.done{background:var(--green);color:#fff}
+
+  /* ---- notebook page ---- */
+  .page{position:relative;background:var(--paper);border-radius:6px;margin:18px 0;
+    padding:20px 20px 22px 44px;box-shadow:0 8px 28px rgba(0,0,0,.4);
+    background-image:repeating-linear-gradient(var(--paper) 0 31px,var(--line) 31px 32px);
+    background-position:0 12px}
+  .page::before{content:"";position:absolute;top:0;bottom:0;left:32px;width:2px;background:var(--margin);opacity:.75}
+  .page h2{font-family:"Yomogi",cursive;font-size:clamp(21px,5vw,27px);margin:0;line-height:32px}
+  .page h2 .no{color:var(--red)}
+  .src{font-size:12px;color:#71808f;font-weight:700;margin:2px 0 6px}
+  .stamp{position:absolute;top:14px;right:16px;font-family:"Yomogi",cursive;color:var(--red);
+    border:3px solid var(--red);border-radius:50%;width:64px;height:64px;display:none;
+    align-items:center;justify-content:center;font-size:17px;transform:rotate(-12deg);opacity:.85}
+  .page.done .stamp{display:flex}
+  h3{font-family:"Yomogi",cursive;font-size:19px;margin:14px 0 2px;line-height:32px;color:var(--blue)}
+  h3 .tag{background:var(--blue);color:#fff;border-radius:6px;padding:1px 8px;font-size:15px;margin-right:6px}
+  ul{list-style:none;margin:0;padding:0}
+  li{font-size:15px;line-height:32px;padding-left:2px}
+  li b.k{color:var(--ink)}
+  .n{color:var(--red);font-weight:900;margin-right:4px}
+  .f{font-weight:900;background:linear-gradient(transparent 62%,var(--hi) 62%);padding:0 2px;white-space:nowrap}
+  .ex{color:#43536a}
+  .arrow{color:var(--orange);font-weight:900}
+  sub,sup{font-size:.68em}
+  .point{margin:10px 0 2px;border:2px solid var(--red);border-radius:10px;padding:6px 12px;
+    font-size:14px;line-height:1.65;background:rgba(255,244,244,.85)}
+  .point b{color:var(--red)}
+  .mine{margin:10px 0 2px;font-family:"Yomogi",cursive;font-size:16.5px;line-height:1.6;color:var(--green)}
+  .mine::before{content:"✎ 自分の言葉：";font-weight:700}
+  .figs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+  figure{margin:0;background:rgba(255,255,255,.75);border:1.5px dashed #9db8d2;border-radius:10px;padding:8px 10px 4px}
+  figcaption{font-family:"Yomogi",cursive;font-size:14px;text-align:center;line-height:1.4;padding-bottom:4px}
+  table{border-collapse:collapse;margin:8px 0;background:rgba(255,255,255,.8);font-size:14px;width:100%}
+  th,td{border:1.5px solid #9db8d2;padding:6px 9px;line-height:1.5;text-align:left}
+  th{background:#eaf2fb;color:var(--blue)}
+  td.c,th.c{text-align:center}
+  .done-btn{margin-top:14px;min-height:44px;width:100%;border:2px solid var(--green);background:#fff;
+    color:var(--green);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;
+    border-radius:12px;cursor:pointer}
+  .page.done .done-btn{background:var(--green);color:#fff}
+  .foot{color:#b9c9d8;font-size:13px;line-height:1.8;text-align:center;margin-top:22px}
+  .foot a{color:#9fd0ff}
+  @media(max-width:560px){
+    .page{padding:16px 14px 18px 36px}
+    .page::before{left:26px}
+    li{font-size:14.5px}
+    .f{white-space:normal}
+  }
+</style>
+</head>
+<body><a href="./" style="position:fixed;top:12px;left:12px;z-index:9999;padding:10px 16px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 2px 8px #0003">← 板書一覧へ</a>
+<div class="wrap">
+
+  <header class="top">
+    <h1>化学基礎 板書<span class="r">圧縮版</span>（残り4単元）</h1>
+    <p>分子間力と分子結晶は終わったので、残りはこの4単元。先生の板書PDF全12ページ分を、<b>項目は1つも削らず</b>に説明だけ1行＋図へ圧縮した「写す用ノート」です。赤い①②③と見出しが全部残っているのがミソ。</p>
+    <div class="rules">
+      <span>見出し・①②③ <b>全部残す</b></span>
+      <span>説明は<b>1行</b>に圧縮</span>
+      <span>例題は<b>1問</b>だけ</span>
+      <span>長い説明は<b>図</b>に置換</span>
+      <span>最後に<b>自分の言葉</b>1行（＝使う工夫）</span>
+    </div>
+    <div class="meter">
+      書く量：丸写し 約12ページ → 圧縮版 約4ページ（約1/3）
+      <div class="bar"><i class="was"></i></div>
+      <div class="bar"><i class="now"></i></div>
+      <small>※「自分の言葉」行は写すときに自分の言い方に変えると、丸写しじゃなく「使ってる」感が出る</small>
+    </div>
+  </header>
+
+  <nav id="nav">
+    <a href="#u1">共有結晶と金属結晶</a>
+    <a href="#u2">211 原子量・分子量・式量</a>
+    <a href="#u3">212 物質量</a>
+    <a href="#u4">213 溶液の濃度</a>
+  </nav>
+
+  <!-- ============ 1 ============ -->
+  <section class="page" id="u1">
+    <div class="stamp">済</div>
+    <h2><span class="no">6・7</span> 共有結晶と金属結晶</h2>
+    <p class="src">板書2ページ分 → 1ページ</p>
+
+    <h3><span class="tag">6</span>共有結合の結晶</h3>
+    <ul>
+      <li><b class="k">定義</b>：多数の非金属原子が次々に共有結合でつながった結晶</li>
+      <li><b class="k">表し方</b>：<span class="f">組成式</span>で表す（原子数が決まっていないため）</li>
+    </ul>
+    <h3>性質（4つ）</h3>
+    <ul>
+      <li><span class="n">1</span>融点・沸点が<b>きわめて高い</b>（全体が強い共有結合）</li>
+      <li><span class="n">2</span><b>極めて硬い</b>（黒鉛は例外）</li>
+      <li><span class="n">3</span>水に溶けにくい</li>
+      <li><span class="n">4</span>電気を通さないものが多い（黒鉛は例外）</li>
+    </ul>
+    <h3>代表例（4つ）</h3>
+    <ul>
+      <li><span class="n">1</span><b class="k">ダイヤモンド C</b>：価電子4個すべて共有結合、正四面体が3次元に連なる立体網目 <span class="arrow">→</span> 極めて硬い・電気を通さない</li>
+      <li><span class="n">2</span><b class="k">黒鉛（グラファイト）C</b>：価電子3個で正六角形の層、層間は弱い分子間力 <span class="arrow">→</span> 軟らかく剥がれる／残り1個の価電子が層内を動くので<b>電気を通す</b></li>
+      <li><span class="n">3</span><b class="k">二酸化ケイ素 SiO<sub>2</sub></b>：石英・水晶・ケイ砂の主成分。Si 1個にO 4個の正四面体が連なる</li>
+      <li><span class="n">4</span><b class="k">ケイ素 Si</b>：ダイヤモンド型の正四面体構造。半導体の材料</li>
+    </ul>
+    <div class="figs">
+      <figure>
+        <svg width="150" height="104" viewBox="0 0 150 104" role="img" aria-label="ダイヤモンドの立体網目構造の模式図">
+          <g stroke="#26324a" stroke-width="2">
+            <line x1="75" y1="18" x2="40" y2="52"/><line x1="75" y1="18" x2="110" y2="52"/>
+            <line x1="75" y1="18" x2="75" y2="58"/><line x1="40" y1="52" x2="75" y2="86"/>
+            <line x1="110" y1="52" x2="75" y2="86"/><line x1="75" y1="58" x2="75" y2="86"/>
+            <line x1="40" y1="52" x2="16" y2="84"/><line x1="110" y1="52" x2="134" y2="84"/>
+          </g>
+          <g fill="#26324a">
+            <circle cx="75" cy="18" r="7"/><circle cx="40" cy="52" r="7"/><circle cx="110" cy="52" r="7"/>
+            <circle cx="75" cy="58" r="7" fill="#1d5fb8"/><circle cx="75" cy="86" r="7"/>
+            <circle cx="16" cy="84" r="6"/><circle cx="134" cy="84" r="6"/>
+          </g>
+        </svg>
+        <figcaption>ダイヤモンド：立体網目<br>（どこを切っても強い）</figcaption>
+      </figure>
+      <figure>
+        <svg width="150" height="104" viewBox="0 0 150 104" role="img" aria-label="黒鉛の層状構造の模式図">
+          <g stroke="#26324a" stroke-width="2" fill="none">
+            <path d="M15 26 L45 14 L75 26 L105 14 L135 26"/>
+            <path d="M15 56 L45 44 L75 56 L105 44 L135 56"/>
+            <path d="M15 86 L45 74 L75 86 L105 74 L135 86"/>
+          </g>
+          <g fill="#26324a">
+            <circle cx="15" cy="26" r="5"/><circle cx="45" cy="14" r="5"/><circle cx="75" cy="26" r="5"/><circle cx="105" cy="14" r="5"/><circle cx="135" cy="26" r="5"/>
+            <circle cx="15" cy="56" r="5"/><circle cx="45" cy="44" r="5"/><circle cx="75" cy="56" r="5"/><circle cx="105" cy="44" r="5"/><circle cx="135" cy="56" r="5"/>
+            <circle cx="15" cy="86" r="5"/><circle cx="45" cy="74" r="5"/><circle cx="75" cy="86" r="5"/><circle cx="105" cy="74" r="5"/><circle cx="135" cy="86" r="5"/>
+          </g>
+          <path d="M118 38 l14 0 m0 0 l-5 -4 m5 4 l-5 4" stroke="#d63a2f" stroke-width="2.5" fill="none"/>
+        </svg>
+        <figcaption>黒鉛：層が滑る<br>（だから剥がれる・書ける）</figcaption>
+      </figure>
+    </div>
+
+    <h3><span class="tag">7</span>金属結合と金属結晶</h3>
+    <ul>
+      <li><span class="n">1</span><b class="k">自由電子</b>：金属原子が価電子を放出して陽イオンになるとき、原子間を自由に動き回る電子</li>
+      <li><span class="n">2</span><b class="k">金属結合</b>：金属の陽イオン同士が自由電子を共有する結合（金属元素同士）</li>
+      <li><span class="n">3</span><b class="k">金属結晶</b>：金属結合で金属原子が規則正しく配列した固体</li>
+    </ul>
+    <h3>金属の性質（自由電子の働き）</h3>
+    <ul>
+      <li><span class="n">1</span><b class="k">電気・熱伝導性</b>：自由電子が移動して伝える。順は <span class="f">Ag ＞ Cu ＞ Au ＞ Al</span></li>
+      <li><span class="n">2</span><b class="k">金属光沢</b>：自由電子が光を反射</li>
+      <li><span class="n">3</span><b class="k">展性</b>（薄く広がる）・<b class="k">延性</b>（細く伸びる）：配列がズレても自由電子が移動して結合が保たれる</li>
+    </ul>
+    <div class="figs">
+      <figure>
+        <svg width="170" height="96" viewBox="0 0 170 96" role="img" aria-label="金属結晶と自由電子の模式図">
+          <g font-family="Zen Maru Gothic" font-size="13" font-weight="900" text-anchor="middle">
+            <g fill="#f6c453" stroke="#c78f1b" stroke-width="1.5">
+              <circle cx="35" cy="28" r="14"/><circle cx="85" cy="28" r="14"/><circle cx="135" cy="28" r="14"/>
+              <circle cx="35" cy="70" r="14"/><circle cx="85" cy="70" r="14"/><circle cx="135" cy="70" r="14"/>
+            </g>
+            <g fill="#7a5510"><text x="35" y="33">+</text><text x="85" y="33">+</text><text x="135" y="33">+</text>
+            <text x="35" y="75">+</text><text x="85" y="75">+</text><text x="135" y="75">+</text></g>
+            <g fill="#1d5fb8"><text x="60" y="52">e⁻</text><text x="110" y="52">e⁻</text><text x="60" y="16">e⁻</text><text x="110" y="88">e⁻</text></g>
+          </g>
+        </svg>
+        <figcaption>陽イオンの間を自由電子 e⁻ が泳ぐ</figcaption>
+      </figure>
+    </div>
+    <p class="mine">ダイヤと黒鉛は同じCなのに、つながり方で正反対。金属は自由電子が全部の性質の犯人。</p>
+    <button class="done-btn" data-unit="0">この単元、写し終わった</button>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="page" id="u2">
+    <div class="stamp">済</div>
+    <h2><span class="no">211</span> 原子量・分子量・式量</h2>
+    <p class="src">教科書 p.104〜107 ／ 板書3ページ分 → 1ページ</p>
+
+    <h3><span class="tag">A</span>原子の相対質量</h3>
+    <ul>
+      <li><span class="n">①</span>原子1個の質量は極小 <span class="ex">例：<sup>1</sup>H 1個 ≒ 1.67×10<sup>−24</sup> g</span> <span class="arrow">→</span> そのままでは扱いにくい</li>
+      <li><span class="n">②</span><span class="f"><sup>12</sup><sub>6</sub>C 1個の質量＝12</span> と決め、基準との<b>比</b>で表す ＝ 相対質量</li>
+      <li><span class="n">③</span>求め方 <span class="ex">例：<sup>12</sup>C ： <sup>1</sup>H ＝ 12 ： x → x＝1.0078</span></li>
+      <li><span class="n">④</span>性質：<b>単位なし</b>／値は質量数に近い</li>
+    </ul>
+    <div class="point"><b>考査ポイント</b>　基準は <sup>12</sup><sub>6</sub>C＝12。相対質量に単位はつかない。</div>
+
+    <h3><span class="tag">B</span>原子量</h3>
+    <ul>
+      <li><span class="n">①</span>多くの元素に<b>同位体</b>あり。同位体の相対質量と存在比の平均 ＝ 原子量</li>
+      <li><span class="n">②</span><span class="f">原子量 ＝（相対質量 × 存在比）の和</span></li>
+      <li><span class="n">③</span><span class="ex">例：炭素 <sup>12</sup>C 12（98.93%）・<sup>13</sup>C 13.003（1.07%）→ 12×0.9893＋13.003×0.0107＝<b>12.01</b></span></li>
+      <li><span class="n">④</span>注意：相対質量は<b>同位体ごと</b>、原子量は<b>元素ごと</b>。原子量も単位なし</li>
+    </ul>
+    <div class="point"><b>考査ポイント</b>　存在比は必ず /100 して使う。存在比を逆算させる問題が頻出。</div>
+
+    <h3><span class="tag">C</span>分子量・式量</h3>
+    <ul>
+      <li><span class="n">①</span><b class="k">分子量</b>：分子式に含まれる元素の原子量の総和</li>
+      <li><span class="n">②</span><b class="k">式量</b>：組成式・イオンの化学式に含まれる元素の原子量の総和（電子の質量は無視）</li>
+      <li><span class="n">③</span><span class="ex">例（H=1.0, O=16, Na=23, Al=27）：H<sub>2</sub>O＝18、OH<sup>−</sup>＝17、NaOH＝40、Al＝27</span></li>
+      <li><span class="n">④</span>使い分け：分子式→分子量／組成式・イオン→式量。どちらも<b>単位なし</b></li>
+    </ul>
+    <div class="point"><b>考査ポイント</b>　求め方は同じ。呼び分けの根拠（分子式か組成式か）を言えるように。</div>
+    <p class="mine">相対質量→原子量→分子量・式量、全部「単位なし」三兄弟。基準は炭素12。</p>
+    <button class="done-btn" data-unit="1">この単元、写し終わった</button>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="page" id="u3">
+    <div class="stamp">済</div>
+    <h2><span class="no">212</span> 物質量</h2>
+    <p class="src">教科書 p.108〜113, 118 ／ 板書4ページ分 → 1ページ</p>
+
+    <h3><span class="tag">A</span>物質量と粒子の数</h3>
+    <ul>
+      <li><span class="n">①</span>粒子は多すぎるので <span class="f">6.02×10<sup>23</sup> 個 ＝ 1 mol</span> とまとめ、molで表した量 ＝ 物質量</li>
+      <li><span class="n">②</span><b class="k">アボガドロ定数</b> N<sub>A</sub>＝6.02×10<sup>23</sup> /mol（計算では 6.0×10<sup>23</sup>）</li>
+      <li><span class="n">③</span><span class="f">物質量〔mol〕＝ 粒子の数 ÷ 6.0×10<sup>23</sup> /mol</span></li>
+      <li><span class="n">④</span>着目する粒子を示す <span class="ex">例：O<sub>2</sub> 1 mol → O<sub>2</sub>分子 6.0×10<sup>23</sup>個、O原子はその2倍</span></li>
+    </ul>
+    <div class="point"><b>考査ポイント</b>　分子・原子・イオンのどれを数えるかで答えが何倍にもなる。</div>
+
+    <h3><span class="tag">B</span>物質量と質量</h3>
+    <ul>
+      <li><span class="n">①</span><b class="k">モル質量</b>：1 mol当たりの質量 ＝ 原子量・分子量・式量に g/mol をつけた値</li>
+      <li><span class="n">②</span><span class="f">物質量〔mol〕＝ 質量〔g〕÷ モル質量〔g/mol〕</span></li>
+      <li><span class="n">③</span><span class="ex">例：H<sub>2</sub>O 18 g/mol、Al 27 g/mol、NaCl 58.5 g/mol</span></li>
+      <li><span class="n">④</span>粒子の数⇄質量は直接換算不可。<b>必ず mol を経由</b> <span class="ex">例：Mg 1.8×10<sup>24</sup>個 → 3.0 mol → 72 g</span></li>
+    </ul>
+    <div class="point"><b>考査ポイント</b>　モル質量の数値は原子量・分子量・式量に等しい（単位がつくだけ）。</div>
+
+    <h3><span class="tag">C</span>物質量と気体の体積</h3>
+    <ul>
+      <li><span class="n">①</span><b class="k">アボガドロの法則</b>：同温・同圧で同体積の気体には、種類によらず同数の分子</li>
+      <li><span class="n">②</span><b class="k">モル体積</b>：標準状態（0℃、1.013×10<sup>5</sup> Pa）で気体1 mol＝<span class="f">22.4 L</span>。物質量＝体積÷22.4 L/mol</li>
+      <li><span class="n">③</span>気体の密度〔g/L〕＝モル質量÷22.4 <span class="ex">例：N<sub>2</sub> 28.0÷22.4＝1.25 g/L</span></li>
+      <li><span class="n">④</span>空気の平均分子量：N<sub>2</sub>:O<sub>2</sub>＝4:1 → 28.0×4/5＋32.0×1/5＝<span class="f">28.8</span>（軽い／重いの判断基準）</li>
+    </ul>
+    <div class="point"><b>考査ポイント</b>　22.4 L/mol が使えるのは標準状態の気体だけ。</div>
+
+    <h3><span class="tag">まとめ</span>物質量の計算</h3>
+    <ul>
+      <li><span class="n">①</span>換算はすべて<b>物質量〔mol〕が中継点</b>（下の図をそのまま写す）</li>
+    </ul>
+    <div class="figs">
+      <figure>
+        <svg width="320" height="150" viewBox="0 0 320 150" role="img" aria-label="物質量を中継点とする換算図" style="max-width:100%;height:auto">
+          <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#e07b1f"/></marker></defs>
+          <g font-family="Zen Maru Gothic" font-weight="700" text-anchor="middle">
+            <rect x="118" y="55" width="84" height="40" rx="20" fill="#1d5fb8"/>
+            <text x="160" y="72" fill="#fff" font-size="13">物質量</text>
+            <text x="160" y="88" fill="#fff" font-size="12">〔mol〕</text>
+            <rect x="4" y="8" width="96" height="30" rx="8" fill="#eaf2fb" stroke="#9db8d2"/>
+            <text x="52" y="28" font-size="13" fill="#26324a">粒子の数</text>
+            <rect x="4" y="60" width="96" height="30" rx="8" fill="#eaf2fb" stroke="#9db8d2"/>
+            <text x="52" y="80" font-size="13" fill="#26324a">質量〔g〕</text>
+            <rect x="4" y="112" width="96" height="30" rx="8" fill="#eaf2fb" stroke="#9db8d2"/>
+            <text x="52" y="132" font-size="13" fill="#26324a">気体の体積〔L〕</text>
+            <rect x="220" y="8" width="96" height="30" rx="8" fill="#fff4e5" stroke="#e8b07a"/>
+            <text x="268" y="28" font-size="12" fill="#26324a">÷6.0×10²³</text>
+            <rect x="220" y="60" width="96" height="30" rx="8" fill="#fff4e5" stroke="#e8b07a"/>
+            <text x="268" y="80" font-size="12" fill="#26324a">÷モル質量</text>
+            <rect x="220" y="112" width="96" height="30" rx="8" fill="#fff4e5" stroke="#e8b07a"/>
+            <text x="268" y="132" font-size="12" fill="#26324a">÷22.4</text>
+          </g>
+          <g stroke="#e07b1f" stroke-width="2.5" fill="none">
+            <path d="M100 23 L214 23" marker-end="url(#ah)"/>
+            <path d="M100 75 L112 75" marker-end="url(#ah)"/>
+            <path d="M100 127 L214 127" marker-end="url(#ah)"/>
+            <path d="M214 35 L128 58" marker-end="url(#ah)"/>
+            <path d="M208 75 L214 75" marker-end="url(#ah)"/>
+            <path d="M214 115 L128 92" marker-end="url(#ah)"/>
+          </g>
+          <text x="268" y="52" font-size="11" fill="#5a6a7d" text-anchor="middle" font-family="Zen Maru Gothic">入るとき÷</text>
+          <text x="52" y="52" font-size="11" fill="#5a6a7d" text-anchor="middle" font-family="Zen Maru Gothic">出るとき×</text>
+        </svg>
+        <figcaption>mol中継図：入るとき÷、出るとき×</figcaption>
+      </figure>
+    </div>
+    <table>
+      <tr><th></th><th class="c">→ 物質量〔mol〕</th><th class="c">物質量〔mol〕→</th></tr>
+      <tr><th>粒子の数</th><td class="c">÷ 6.0×10<sup>23</sup> /mol</td><td class="c">× 6.0×10<sup>23</sup> /mol</td></tr>
+      <tr><th>質量〔g〕</th><td class="c">÷ モル質量〔g/mol〕</td><td class="c">× モル質量〔g/mol〕</td></tr>
+      <tr><th>気体の体積〔L〕</th><td class="c">÷ 22.4 L/mol</td><td class="c">× 22.4 L/mol</td></tr>
+    </table>
+    <ul>
+      <li><span class="n">②</span>分子中の原子の物質量 <span class="ex">例：CO<sub>2</sub> 1 mol中 C 1 mol・O 2 mol → CO<sub>2</sub> 4.0 mol中のOは 8.0 mol</span></li>
+      <li><span class="n">③</span>計算のこつ：<b>単位で確かめる</b>（個÷(個/mol)＝mol、mol×g/mol＝g）</li>
+    </ul>
+    <div class="point"><b>考査ポイント</b>　物質名から化学式が書けないとモル質量が出せない。</div>
+    <p class="mine">molは乗り換え駅。個・g・Lは直接つながらない、全部mol経由。</p>
+    <button class="done-btn" data-unit="2">この単元、写し終わった</button>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="page" id="u4">
+    <div class="stamp">済</div>
+    <h2><span class="no">213</span> 溶液の濃度</h2>
+    <p class="src">教科書 p.120〜123 ／ 板書3ページ分 → 1ページ</p>
+
+    <h3><span class="tag">A</span>溶液の濃度</h3>
+    <ul>
+      <li><span class="n">①</span>用語：<b class="k">溶媒</b>（溶かす液体）／<b class="k">溶質</b>（溶ける物質）／<b class="k">溶液</b>（生じた均一な液体）。溶質＋溶媒＝溶液の質量</li>
+      <li><span class="n">②</span><span class="f">質量パーセント濃度 ＝ 溶質〔g〕÷ 溶液〔g〕× 100</span></li>
+      <li><span class="n">③</span><span class="f">モル濃度 ＝ 溶質〔mol〕÷ 溶液の体積〔L〕</span>（分母は溶媒でなく<b>溶液</b>）<span class="ex">例：NaOH 2.0 gで200 mL → 0.050 mol÷0.200 L＝0.25 mol/L</span></li>
+      <li><span class="n">④</span>調製（メスフラスコ）：少量の水に溶かす → 移して洗液も入れる → <b>標線まで</b>水を加える</li>
+    </ul>
+    <div class="figs">
+      <figure>
+        <svg width="110" height="130" viewBox="0 0 110 130" role="img" aria-label="メスフラスコの模式図">
+          <path d="M46 8 L64 8 L64 52 C86 66 96 84 96 100 C96 118 78 126 55 126 C32 126 14 118 14 100 C14 84 24 66 46 52 Z"
+                fill="#dceeff" stroke="#1d5fb8" stroke-width="2.5"/>
+          <line x1="42" y1="34" x2="68" y2="34" stroke="#d63a2f" stroke-width="2.5"/>
+          <text x="72" y="38" font-size="12" fill="#d63a2f" font-weight="900" font-family="Zen Maru Gothic">標線</text>
+          <path d="M20 104 C40 96 70 112 90 104 L90 108 C88 120 74 124 55 124 C36 124 22 120 20 108 Z" fill="#7db8ea" opacity=".8"/>
+        </svg>
+        <figcaption>標線ぴったりまで水</figcaption>
+      </figure>
+    </div>
+    <div class="point"><b>考査ポイント</b>　溶質は g のままでは使えない。必ず mol に直す。</div>
+
+    <h3><span class="tag">換算</span>質量%濃度 → モル濃度</h3>
+    <ul>
+      <li><span class="n">①</span>考え方：<b>溶液1 L</b>（＝1000 cm<sup>3</sup>）分を考える。❶密度で体積→質量 ❷%で溶液→溶質 ❸モル質量で質量→物質量 ❹÷1 L</li>
+      <li><span class="n">②</span><span class="ex">例：98%濃硫酸（密度1.8 g/cm<sup>3</sup>）→ 1.8×1000＝1800 g → ×98/100＝1764 g → ÷98＝18 mol → <b>18 mol/L</b></span></li>
+      <li><span class="n">③</span>つなぐ道具：<b>密度</b>＝体積⇄質量、<b>%</b>＝溶液⇄溶質</li>
+    </ul>
+    <div class="point"><b>考査ポイント</b>　1 Lと決めて考えるのが最短。1 L＝1000 cm<sup>3</sup> に注意。</div>
+
+    <h3><span class="tag">参考</span>溶解度と再結晶</h3>
+    <ul>
+      <li><span class="n">①</span><b class="k">飽和溶液</b>＝溶けきれなくなった溶液。<b class="k">溶解度 S</b>＝水100 gに溶ける溶質の最大質量〔g〕。固体は温度が高いほど大きい（溶解度曲線）</li>
+      <li><span class="n">②</span>飽和溶液の比：<span class="f">溶質 ÷ 溶媒 ＝ S ÷ 100</span></li>
+      <li><span class="n">③</span><b class="k">再結晶</b>：高温の飽和溶液を冷やすと溶けきれない分が析出。<span class="f">析出量 ÷ 飽和溶液 ＝ (S<sub>高</sub>−S<sub>低</sub>) ÷ (100＋S<sub>高</sub>)</span> <span class="ex">例：KNO<sub>3</sub>（60℃ 110、10℃ 22）飽和溶液100 gを10℃へ → 約42 g</span></li>
+    </ul>
+    <div class="figs">
+      <figure>
+        <svg width="190" height="120" viewBox="0 0 190 120" role="img" aria-label="溶解度曲線と再結晶の模式図">
+          <line x1="28" y1="8" x2="28" y2="104" stroke="#26324a" stroke-width="2"/>
+          <line x1="28" y1="104" x2="180" y2="104" stroke="#26324a" stroke-width="2"/>
+          <path d="M32 96 C70 92 105 74 132 42 C145 27 158 16 174 10" fill="none" stroke="#1d5fb8" stroke-width="3"/>
+          <circle cx="140" cy="32" r="5" fill="#d63a2f"/>
+          <line x1="140" y1="32" x2="62" y2="32" stroke="#d63a2f" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="62" cy="32" r="5" fill="#fff" stroke="#d63a2f" stroke-width="2.5"/>
+          <path d="M62 44 l0 34 m0 0 l-5 -7 m5 7 l5 -7" stroke="#d63a2f" stroke-width="2.5" fill="none"/>
+          <text x="96" y="24" font-size="12" fill="#d63a2f" font-weight="900" font-family="Zen Maru Gothic">冷やす</text>
+          <text x="70" y="92" font-size="12" fill="#d63a2f" font-weight="900" font-family="Zen Maru Gothic">析出</text>
+          <text x="6" y="20" font-size="11" fill="#26324a" font-family="Zen Maru Gothic">溶解度</text>
+          <text x="150" y="118" font-size="11" fill="#26324a" font-family="Zen Maru Gothic">温度</text>
+        </svg>
+        <figcaption>曲線より上は溶けきれず析出</figcaption>
+      </figure>
+    </div>
+    <div class="point"><b>考査ポイント</b>　分母が「溶媒100 g」か「飽和溶液 100＋S」かを取り違えない。</div>
+    <p class="mine">濃度の分母はいつも「溶液」。換算は1 Lと決めれば一本道。</p>
+    <button class="done-btn" data-unit="3">この単元、写し終わった</button>
+  </section>
+
+  <p class="foot">
+    元の板書：<a href="https://oikawayasushi-hub.github.io/quiz-chem/">先生の板書一覧（quiz-chem）</a><br>
+    写し終わった単元はボタンを押すと「済」スタンプが付きます（この画面を開いている間だけ）。
+  </p>
+</div>
+
+<script>
+  var links = document.querySelectorAll('#nav a');
+  document.querySelectorAll('.done-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var page = btn.closest('.page');
+      var done = page.classList.toggle('done');
+      btn.textContent = done ? '写し終わった！（もう一度押すと戻る）' : 'この単元、写し終わった';
+      links[Number(btn.dataset.unit)].classList.toggle('done', done);
+    });
+  });
+</script>
+</body>
+</html>
